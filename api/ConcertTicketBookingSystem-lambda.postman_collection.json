@@ -1,0 +1,354 @@
+{
+  "info": {
+    "_postman_id": "be40790d-6a20-4f62-bdd5-eee5cd9976f9",
+    "name": "ConcertTicketBookingSystem-lambda",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "49381340",
+    "_collection_link": "https://go.postman.co/collection/49381340-be40790d-6a20-4f62-bdd5-eee5cd9976f9?source=collection_link"
+  },
+  "item": [
+    {
+      "name": "Concerts",
+      "item": [
+        {
+          "name": "Get all concerts",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{BaseURL}}/api/concerts",
+              "host": [
+                "{{BaseURL}}"
+              ],
+              "path": [
+                "api",
+                "concerts"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get concert by ID",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{BaseURL}}/api/concerts/2",
+              "host": [
+                "{{BaseURL}}"
+              ],
+              "path": [
+                "api",
+                "concerts",
+                "2"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get available seats",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{BaseURL}}/api/concerts/1/available-seats",
+              "host": [
+                "{{BaseURL}}"
+              ],
+              "path": [
+                "api",
+                "concerts",
+                "1",
+                "available-seats"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Search concerts",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{BaseURL}}/api/concerts/search?artist=The Weeknd&venue=Staples Center&dateTime=2024-12-30T19:30:00",
+              "host": [
+                "{{BaseURL}}"
+              ],
+              "path": [
+                "api",
+                "concerts",
+                "search"
+              ],
+              "query": [
+                {
+                  "key": "artist",
+                  "value": "The Weeknd"
+                },
+                {
+                  "key": "venue",
+                  "value": "Staples Center"
+                },
+                {
+                  "key": "dateTime",
+                  "value": "2024-12-30T19:30:00"
+                }
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Clients",
+      "item": [
+        {
+          "name": "Get all clients",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{BaseURL}}/api/users",
+              "host": [
+                "{{BaseURL}}"
+              ],
+              "path": [
+                "api",
+                "users"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get client by ID",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{BaseURL}}/api/users/1",
+              "host": [
+                "{{BaseURL}}"
+              ],
+              "path": [
+                "api",
+                "users",
+                "1"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Create client",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"name\": \"Maria García\",\r\n    \"email\": \"maria.garcia@example.com\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{BaseURL}}/api/users",
+              "host": [
+                "{{BaseURL}}"
+              ],
+              "path": [
+                "api",
+                "users"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Seats",
+      "item": [
+        {
+          "name": "Get all seats of a concert",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "",
+                "value": "",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{BaseURL}}/api/seats/concert/1",
+              "host": [
+                "{{BaseURL}}"
+              ],
+              "path": [
+                "api",
+                "seats",
+                "concert",
+                "1"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Bookings",
+      "item": [
+        {
+          "name": "Create booking",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "",
+                "value": "",
+                "type": "text",
+                "disabled": true
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"clientId\": 1,\r\n  \"concertId\": 1,\r\n  \"seatNumbers\": [\"A1\", \"A4\", \"A5\"]\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{BaseURL}}/api/bookings",
+              "host": [
+                "{{BaseURL}}"
+              ],
+              "path": [
+                "api",
+                "bookings"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Cancel booking",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{BaseURL}}/api/bookings/3",
+              "host": [
+                "{{BaseURL}}"
+              ],
+              "path": [
+                "api",
+                "bookings",
+                "3"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get seats by bookingId",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{BaseURL}}/api/seats/booking/3",
+              "host": [
+                "{{BaseURL}}"
+              ],
+              "path": [
+                "api",
+                "seats",
+                "booking",
+                "3"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get client's bookings",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{BaseURL}}/api/bookings/client/1",
+              "host": [
+                "{{BaseURL}}"
+              ],
+              "path": [
+                "api",
+                "bookings",
+                "client",
+                "1"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get concert's bookings",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{BaseURL}}/api/bookings/concert/2",
+              "host": [
+                "{{BaseURL}}"
+              ],
+              "path": [
+                "api",
+                "bookings",
+                "concert",
+                "2"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    }
+  ],
+  "event": [
+    {
+      "listen": "prerequest",
+      "script": {
+        "type": "text/javascript",
+        "packages": {},
+        "requests": {},
+        "exec": [
+          ""
+        ]
+      }
+    },
+    {
+      "listen": "test",
+      "script": {
+        "type": "text/javascript",
+        "packages": {},
+        "requests": {},
+        "exec": [
+          ""
+        ]
+      }
+    }
+  ],
+  "variable": [
+    {
+      "key": "BaseURL",
+      "value": ""
+    }
+  ]
+}
